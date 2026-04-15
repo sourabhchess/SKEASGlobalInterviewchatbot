@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Frontend Developer Interview — SKEAS GLOBAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:        #070b10;
+  --bg2:       #0d1420;
+  --bg3:       #111927;
+  --panel:     #131c28;
+  --cyan:      #00d4ff;
+  --cyan-dim:  #00a8cc;
+  --cyan-glow: rgba(0,212,255,.15);
+  --cyan-pale: rgba(0,212,255,.06);
+  --green:     #00ff88;
+  --green-dim: rgba(0,255,136,.12);
+  --amber:     #ffb830;
+  --amber-dim: rgba(255,184,48,.1);
+  --red:       #ff4466;
+  --red-dim:   rgba(255,68,102,.1);
+  --white:     #e8f0f8;
+  --mid:       #6b8aab;
+  --muted:     #3d5470;
+  --border:    rgba(0,212,255,.12);
+  --border2:   rgba(0,212,255,.22);
+  --shadow:    0 0 40px rgba(0,212,255,.06);
+}
+
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:'IBM Plex Mono',monospace;
+  background:var(--bg);
+  color:var(--white);
+  display:flex;flex-direction:column;
+}
+
+/* ── SCANLINE OVERLAY ── */
+body::before{
+  content:'';pointer-events:none;
+  position:fixed;inset:0;z-index:1000;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);
+  animation:scan 8s linear infinite;
+}
+@keyframes scan{0%{background-position:0 0}100%{background-position:0 100%}}
+
+/* ── HEADER ── */
+header{
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  padding:0 28px;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+  box-shadow:0 1px 0 rgba(0,212,255,.1),0 4px 24px rgba(0,0,0,.4);
+  position:relative;z-index:10;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  display:flex;align-items:center;gap:2px;
+}
+.brand-letter{
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:800;
+  color:var(--cyan);letter-spacing:-.01em;
+  text-shadow:0 0 20px rgba(0,212,255,.5);
+}
+.brand-domain{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:500;
+  color:var(--mid);letter-spacing:.1em;text-transform:uppercase;
+  margin-left:10px;border-left:1px solid var(--muted);padding-left:10px;
+}
+
+.header-right{display:flex;align-items:center;gap:16px}
+
+.interview-badge{
+  display:flex;align-items:center;gap:7px;
+  background:var(--cyan-pale);border:1px solid var(--border2);
+  border-radius:6px;padding:5px 12px;
+  font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);
+}
+.badge-pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.session-id{font-size:10px;color:var(--muted);font-weight:300;letter-spacing:.05em}
+
+/* ── LAYOUT ── */
+.layout{
+  flex:1;display:grid;
+  grid-template-columns:280px 1fr 280px;
+  gap:0;overflow:hidden;
+}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar-left{
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+
+.sidebar-section{padding:16px 18px;border-bottom:1px solid var(--border)}
+.sidebar-label{
+  font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:6px;
+}
+.sidebar-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Candidate info */
+.candidate-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;
+}
+.cand-avatar{
+  width:36px;height:36px;border-radius:8px;
+  background:linear-gradient(135deg,var(--cyan-dim) 0%,rgba(0,100,140,.4) 100%);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--cyan);
+  margin-bottom:8px;
+}
+.cand-name{font-size:13px;font-weight:500;color:var(--white);font-family:'Syne',sans-serif}
+.cand-role{font-size:10px;color:var(--cyan);margin-top:2px;letter-spacing:.03em}
+.cand-status{
+  display:inline-flex;align-items:center;gap:5px;margin-top:8px;
+  font-size:10px;color:var(--green);
+}
+
+/* Progress */
+.progress-list{display:flex;flex-direction:column;gap:6px}
+.prog-item{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:6px;
+  font-size:11px;
+  transition:all .2s;
+}
+.prog-item.done{background:var(--green-dim);color:var(--green)}
+.prog-item.active{background:var(--cyan-pale);color:var(--cyan);border:1px solid var(--border)}
+.prog-item.pending{color:var(--muted)}
+.prog-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.prog-item.done   .prog-dot{background:var(--green)}
+.prog-item.active .prog-dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1s ease-in-out infinite}
+.prog-item.pending .prog-dot{background:var(--muted)}
+.prog-num{font-size:9px;color:inherit;margin-left:auto;opacity:.6}
+
+/* Score */
+.score-display{
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;
+  text-align:center;
+}
+.score-val{
+  font-family:'Syne',sans-serif;font-size:32px;font-weight:800;
+  color:var(--cyan);line-height:1;
+  text-shadow:0 0 30px rgba(0,212,255,.4);
+}
+.score-max{font-size:12px;color:var(--muted);margin-top:2px}
+.score-bar-wrap{background:var(--bg);border-radius:3px;height:4px;margin:10px 0 6px;overflow:hidden}
+.score-bar{height:4px;border-radius:3px;background:linear-gradient(90deg,var(--cyan) 0%,var(--green) 100%);width:0%;transition:width .8s ease}
+.score-label{font-size:10px;color:var(--mid)}
+
+/* Skills tracker */
+.skill-tags{display:flex;flex-wrap:wrap;gap:5px}
+.skill-tag{
+  font-size:10px;padding:3px 8px;border-radius:4px;
+  border:1px solid var(--border);color:var(--muted);
+  transition:all .3s;
+}
+.skill-tag.covered{border-color:var(--cyan-dim);color:var(--cyan);background:var(--cyan-pale)}
+.skill-tag.strong{border-color:rgba(0,255,136,.3);color:var(--green);background:var(--green-dim)}
+.skill-tag.weak{border-color:rgba(255,68,102,.3);color:var(--red);background:var(--red-dim)}
+
+/* ── RIGHT SIDEBAR ── */
+.sidebar-right{
+  background:var(--bg2);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.sidebar-right::-webkit-scrollbar{width:3px}
+.sidebar-right::-webkit-scrollbar-thumb{background:var(--muted);border-radius:2px}
+
+/* Eval cards */
+.eval-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;
+  padding:11px;margin-bottom:8px;
+}
+.eval-card-label{font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.eval-card-val{font-size:13px;font-weight:500;color:var(--white);font-family:'Syne',sans-serif}
+.eval-stars{color:var(--amber);font-size:14px;margin-top:2px}
+
+.mini-note{
+  background:var(--amber-dim);border:1px solid rgba(255,184,48,.2);
+  border-radius:6px;padding:8px 10px;margin-bottom:8px;
+  font-size:10px;color:var(--amber);line-height:1.5;
+}
+.mini-note.good{background:var(--green-dim);border-color:rgba(0,255,136,.2);color:var(--green)}
+.mini-note.bad{background:var(--red-dim);border-color:rgba(255,68,102,.2);color:var(--red)}
+
+/* Q counter */
+.q-counter{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;
+}
+.q-counter-bar{height:3px;background:var(--bg);border-radius:2px;overflow:hidden}
+.q-counter-fill{height:3px;background:var(--cyan);border-radius:2px;transition:width .5s ease}
+
+/* ── CHAT MAIN ── */
+.chat-main{
+  display:flex;flex-direction:column;
+  overflow:hidden;background:var(--bg);
+  position:relative;
+}
+
+/* Grid bg */
+.chat-main::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%);
+}
+
+/* Chat header strip */
+.chat-strip{
+  flex-shrink:0;
+  padding:14px 22px;
+  border-bottom:1px solid var(--border);
+  background:var(--bg2);
+  display:flex;align-items:center;gap:12px;
+}
+.interviewer-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan) 0%,var(--cyan-dim) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  box-shadow:0 0 16px rgba(0,212,255,.3);
+}
+.interviewer-info h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white)}
+.interviewer-info p{font-size:10px;color:var(--cyan);margin-top:1px}
+.typing-chip{
+  margin-left:auto;
+  display:none;align-items:center;gap:6px;
+  font-size:10px;color:var(--mid);
+}
+.typing-chip.show{display:flex}
+.typing-chip-dots{display:flex;gap:3px}
+.typing-chip-dots span{width:4px;height:4px;border-radius:50%;background:var(--cyan);animation:tdot .8s ease-in-out infinite}
+.typing-chip-dots span:nth-child(2){animation-delay:.15s}
+.typing-chip-dots span:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+/* Messages */
+.chat-msgs{
+  flex:1;overflow-y:auto;padding:20px 18px;
+  display:flex;flex-direction:column;gap:16px;
+  scroll-behavior:smooth;
+}
+.chat-msgs::-webkit-scrollbar{width:3px}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--muted);border-radius:2px}
+
+.msg{display:flex;gap:10px;align-items:flex-start;animation:msg-in .3s ease both}
+@keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+
+.msg-av{
+  width:30px;height:30px;border-radius:7px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+}
+.msg.bot  .msg-av{background:linear-gradient(135deg,rgba(0,212,255,.2) 0%,rgba(0,130,160,.2) 100%);border:1px solid var(--border2);color:var(--cyan)}
+.msg.user .msg-av{background:linear-gradient(135deg,rgba(0,255,136,.15) 0%,rgba(0,180,100,.15) 100%);border:1px solid rgba(0,255,136,.2);color:var(--green);font-family:'Syne',sans-serif;font-weight:700}
+
+.msg-content{max-width:82%}
+.msg-bubble{
+  padding:12px 15px;border-radius:10px;font-size:13px;line-height:1.65;
+}
+.msg.bot  .msg-bubble{
+  background:var(--panel);border:1px solid var(--border);color:var(--white);
+  border-top-left-radius:3px;
+}
+.msg.user .msg-bubble{
+  background:linear-gradient(135deg,rgba(0,255,136,.12) 0%,rgba(0,180,100,.08) 100%);
+  border:1px solid rgba(0,255,136,.2);color:var(--white);
+  border-top-right-radius:3px;
+}
+.msg-bubble code{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;
+  background:rgba(0,212,255,.08);border:1px solid var(--border);
+  padding:1px 5px;border-radius:3px;color:var(--cyan);
+}
+.msg-bubble pre{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;
+  background:var(--bg);border:1px solid var(--border);
+  padding:10px;border-radius:6px;margin:8px 0;
+  overflow-x:auto;color:var(--cyan);white-space:pre-wrap;
+  line-height:1.5;
+}
+.msg-bubble ul{margin:6px 0 6px 14px}
+.msg-bubble li{font-size:12px;margin-bottom:3px;color:var(--mid)}
+.msg-bubble strong{color:var(--cyan);font-weight:600}
+.msg-time{font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:.03em}
+.msg.user .msg-time{text-align:right}
+
+/* Question tag */
+.q-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--cyan-pale);border:1px solid var(--border);
+  border-radius:4px;padding:2px 8px;margin-bottom:6px;
+  font-size:9px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* Difficulty badge */
+.diff-badge{
+  display:inline-block;font-size:9px;font-weight:500;
+  padding:2px 7px;border-radius:3px;margin-left:6px;letter-spacing:.04em;
+}
+.diff-easy{background:rgba(0,255,136,.12);color:var(--green);border:1px solid rgba(0,255,136,.2)}
+.diff-med{background:rgba(255,184,48,.1);color:var(--amber);border:1px solid rgba(255,184,48,.2)}
+.diff-hard{background:rgba(255,68,102,.1);color:var(--red);border:1px solid rgba(255,68,102,.2)}
+
+/* Suggestion chips */
+.suggest-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.s-chip{
+  font-size:11px;padding:5px 11px;border-radius:5px;
+  border:1px solid var(--border2);color:var(--mid);background:var(--bg3);
+  cursor:pointer;transition:all .2s;font-family:'IBM Plex Mono',monospace;
+}
+.s-chip:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-pale)}
+
+/* ── INPUT ── */
+.chat-input-wrap{
+  flex-shrink:0;padding:14px 18px;
+  background:var(--bg2);border-top:1px solid var(--border);
+}
+.input-shell{
+  display:flex;align-items:flex-end;gap:10px;
+  background:var(--panel);border:1.5px solid var(--border2);
+  border-radius:10px;padding:10px 10px 10px 16px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.input-shell:focus-within{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(0,212,255,.08),0 0 20px rgba(0,212,255,.05);
+}
+#user-input{
+  flex:1;background:none;border:none;outline:none;resize:none;
+  font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--white);
+  line-height:1.5;max-height:100px;min-height:20px;
+}
+#user-input::placeholder{color:var(--muted)}
+.send-btn{
+  width:36px;height:36px;border-radius:7px;border:none;
+  background:linear-gradient(135deg,var(--cyan) 0%,var(--cyan-dim) 100%);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .15s,box-shadow .15s,opacity .15s;flex-shrink:0;
+  box-shadow:0 0 16px rgba(0,212,255,.25);
+}
+.send-btn:hover{transform:scale(1.05);box-shadow:0 0 24px rgba(0,212,255,.4)}
+.send-btn:active{transform:scale(.97)}
+.send-btn:disabled{opacity:.35;cursor:default;transform:none}
+.send-btn svg{width:16px;height:16px;color:#000}
+
+.input-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:6px;
+}
+.input-hint{font-size:9px;color:var(--muted);letter-spacing:.04em}
+.char-count{font-size:9px;color:var(--muted)}
+
+/* ── RESULT SCREEN ── */
+.result-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(7,11,16,.96);backdrop-filter:blur(10px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px;
+}
+.result-overlay.show{display:flex}
+.result-box{
+  background:var(--panel);border:1px solid var(--border2);border-radius:16px;
+  padding:40px;max-width:580px;width:100%;text-align:center;
+  box-shadow:0 0 60px rgba(0,212,255,.1),0 40px 80px rgba(0,0,0,.6);
+  animation:result-in .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes result-in{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.result-icon{font-size:52px;margin-bottom:16px}
+.result-grade{
+  font-family:'Syne',sans-serif;font-size:52px;font-weight:800;
+  color:var(--cyan);line-height:1;
+  text-shadow:0 0 40px rgba(0,212,255,.5);
+}
+.result-label{font-size:14px;color:var(--mid);margin:6px 0 20px}
+.result-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0;
+}
+.res-stat{
+  background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;
+}
+.res-stat-n{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--white)}
+.res-stat-l{font-size:9px;color:var(--muted);margin-top:2px;letter-spacing:.07em;text-transform:uppercase}
+.result-verdict{
+  background:var(--cyan-pale);border:1px solid var(--border2);
+  border-radius:8px;padding:14px;margin:16px 0;
+  font-size:12px;color:var(--cyan);line-height:1.6;text-align:left;
+}
+.result-verdict strong{color:var(--white)}
+.result-btns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.rbtn{
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:600;
+  padding:10px 22px;border-radius:7px;cursor:pointer;transition:all .2s;border:none;
+  letter-spacing:.05em;text-transform:uppercase;
+}
+.rbtn-primary{background:var(--cyan);color:#000}
+.rbtn-primary:hover{box-shadow:0 0 20px rgba(0,212,255,.4);transform:translateY(-1px)}
+.rbtn-ghost{background:none;border:1px solid var(--border2);color:var(--mid)}
+.rbtn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--muted);border-radius:2px}
+
+/* Responsive */
+@media(max-width:900px){
+  .layout{grid-template-columns:220px 1fr}
+  .sidebar-right{display:none}
+}
+@media(max-width:640px){
+  .layout{grid-template-columns:1fr}
+  .sidebar-left{display:none}
+  header{padding:0 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <div class="brand-mark">
+      <span class="brand-letter">SKEAS</span>
+    </div>
+    <span class="brand-domain">GLOBAL</span>
+  </div>
+  <div class="header-right">
+    <div class="interview-badge">
+      <span class="badge-pulse"></span>
+      Live Interview
+    </div>
+    <span class="session-id" id="session-id">SESSION: —</span>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar-left">
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Candidate</div>
+      <div class="candidate-card">
+        <div class="cand-avatar" id="cand-avatar">?</div>
+        <div class="cand-name" id="cand-name">Waiting...</div>
+        <div class="cand-role">Frontend Developer</div>
+        <div class="cand-status"><span class="badge-pulse"></span> In Interview</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Interview Progress</div>
+      <div class="progress-list" id="progress-list">
+        <div class="prog-item active" data-phase="intro"><span class="prog-dot"></span>Introduction<span class="prog-num">1</span></div>
+        <div class="prog-item pending" data-phase="html"><span class="prog-dot"></span>HTML / CSS<span class="prog-num">2</span></div>
+        <div class="prog-item pending" data-phase="js"><span class="prog-dot"></span>JavaScript<span class="prog-num">3</span></div>
+        <div class="prog-item pending" data-phase="react"><span class="prog-dot"></span>React / Framework<span class="prog-num">4</span></div>
+        <div class="prog-item pending" data-phase="perf"><span class="prog-dot"></span>Performance<span class="prog-num">5</span></div>
+        <div class="prog-item pending" data-phase="coding"><span class="prog-dot"></span>Live Coding<span class="prog-num">6</span></div>
+        <div class="prog-item pending" data-phase="wrap"><span class="prog-dot"></span>Wrap Up<span class="prog-num">7</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Score</div>
+      <div class="score-display">
+        <div class="score-val" id="score-val">0</div>
+        <div class="score-max">/ 100 points</div>
+        <div class="score-bar-wrap"><div class="score-bar" id="score-bar"></div></div>
+        <div class="score-label" id="score-label">Interview in progress...</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section" style="flex:1;overflow:hidden">
+      <div class="sidebar-label">Skills Coverage</div>
+      <div class="skill-tags" id="skill-tags">
+        <span class="skill-tag" data-skill="HTML">HTML</span>
+        <span class="skill-tag" data-skill="CSS">CSS</span>
+        <span class="skill-tag" data-skill="Flexbox">Flexbox</span>
+        <span class="skill-tag" data-skill="Grid">Grid</span>
+        <span class="skill-tag" data-skill="JS">JavaScript</span>
+        <span class="skill-tag" data-skill="DOM">DOM</span>
+        <span class="skill-tag" data-skill="ES6+">ES6+</span>
+        <span class="skill-tag" data-skill="Async">Async/Await</span>
+        <span class="skill-tag" data-skill="React">React</span>
+        <span class="skill-tag" data-skill="Hooks">Hooks</span>
+        <span class="skill-tag" data-skill="REST">REST API</span>
+        <span class="skill-tag" data-skill="Git">Git</span>
+        <span class="skill-tag" data-skill="Perf">Performance</span>
+        <span class="skill-tag" data-skill="A11y">Accessibility</span>
+        <span class="skill-tag" data-skill="Testing">Testing</span>
+        <span class="skill-tag" data-skill="Webpack">Webpack</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT MAIN -->
+  <div class="chat-main">
+
+    <div class="chat-strip">
+      <div class="interviewer-avatar">🤖</div>
+      <div class="interviewer-info">
+        <h4>SKEAS AI Interviewer</h4>
+        <p>Frontend Developer Assessment · Powered by Claude AI</p>
+      </div>
+      <div class="typing-chip" id="typing-chip">
+        <div class="typing-chip-dots"><span></span><span></span><span></span></div>
+        Evaluating...
+      </div>
+    </div>
+
+    <div class="chat-msgs" id="chat-msgs"></div>
+
+    <div class="chat-input-wrap">
+      <div class="input-shell">
+        <textarea id="user-input" placeholder="Type your answer here... (Shift+Enter for new line)" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendAnswer()" aria-label="Send Answer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+      <div class="input-meta">
+        <span class="input-hint">Enter · Send &nbsp;|&nbsp; Shift+Enter · New line &nbsp;|&nbsp; Be specific &amp; detailed in your answers</span>
+        <span class="char-count" id="char-count">0 chars</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="sidebar-right">
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Question Track</div>
+      <div class="q-counter" style="font-size:10px;color:var(--mid)">
+        <span id="q-track-text">Q 0 / 12</span>
+        <span id="q-track-pct" style="color:var(--cyan)">0%</span>
+      </div>
+      <div class="q-counter-bar"><div class="q-counter-fill" id="q-track-bar" style="width:0%"></div></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Evaluations</div>
+      <div id="eval-cards">
+        <div class="eval-card">
+          <div class="eval-card-label">Answers Given</div>
+          <div class="eval-card-val" id="ev-answers">0</div>
+        </div>
+        <div class="eval-card">
+          <div class="eval-card-label">Avg Response Quality</div>
+          <div class="eval-card-val" id="ev-quality">—</div>
+          <div class="eval-stars" id="ev-stars"></div>
+        </div>
+        <div class="eval-card">
+          <div class="eval-card-label">Current Phase</div>
+          <div class="eval-card-val" id="ev-phase">Introduction</div>
+        </div>
+        <div class="eval-card">
+          <div class="eval-card-label">Last Difficulty</div>
+          <div class="eval-card-val" id="ev-diff">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section" style="flex:1">
+      <div class="sidebar-label">AI Notes</div>
+      <div id="ai-notes">
+        <div class="mini-note">Interview started. Awaiting candidate introduction.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESULT OVERLAY -->
+<div class="result-overlay" id="result-overlay">
+  <div class="result-box">
+    <div class="result-icon" id="r-icon">🎯</div>
+    <div class="result-grade" id="r-grade">—</div>
+    <div class="result-label" id="r-label">Interview Complete</div>
+    <div class="result-stats">
+      <div class="res-stat"><div class="res-stat-n" id="rs-score">0</div><div class="res-stat-l">Final Score</div></div>
+      <div class="res-stat"><div class="res-stat-n" id="rs-qs">0</div><div class="res-stat-l">Q's Answered</div></div>
+      <div class="res-stat"><div class="res-stat-n" id="rs-time">0m</div><div class="res-stat-l">Duration</div></div>
+    </div>
+    <div class="result-verdict" id="r-verdict">Generating assessment...</div>
+    <div class="result-btns">
+      <button class="rbtn rbtn-primary" onclick="downloadReport()">Download Report</button>
+      <button class="rbtn rbtn-ghost" onclick="restartInterview()">New Session</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  SKEAS GLOBAL — AI INTERVIEW SYSTEM
+//  Frontend Developer Assessment · Powered by Claude
+// ══════════════════════════════════════════════════════
+
+const TOTAL_QUESTIONS = 12;
+const WA_NUMBER = '';
+
+// ── INTERVIEW SYSTEM PROMPT ──
+const SYSTEM_PROMPT = `You are SKEAS-AI, an expert technical interviewer at SKEAS GLOBAL conducting a Frontend Developer job interview. You are professional, fair, encouraging, and technically sharp.
+
+## YOUR ROLE
+Conduct a structured technical interview for a Frontend Developer position covering:
+1. **Introduction** (1-2 questions) – background, experience, projects
+2. **HTML & CSS** (2 questions) – semantics, accessibility, Flexbox, Grid, responsive design
+3. **JavaScript** (2-3 questions) – ES6+, closures, async/await, DOM manipulation, event loop
+4. **React / Framework** (2 questions) – hooks, state management, lifecycle, virtual DOM
+5. **Performance & Best Practices** (1-2 questions) – optimization, lazy loading, code splitting
+6. **Live Coding / Problem Solving** (1 question) – a small practical problem or algorithm
+7. **Wrap Up** (1 question) – candidate's questions, salary expectation, availability
+
+## INTERVIEW RULES
+- Ask ONE question at a time. Never ask multiple questions together.
+- After each answer, provide brief feedback (1-2 lines) then proceed to the next question.
+- Adapt difficulty based on the candidate's answers. If they're strong, go harder. If struggling, be supportive.
+- Keep a natural conversational tone but stay professional.
+- After ALL 12 questions, output a final JSON block (and ONLY this, nothing else after) in this EXACT format:
+\`\`\`json
+{"final":true,"score":75,"grade":"B+","verdict":"Strong JavaScript skills but needs improvement in React hooks and performance optimization. Recommended for junior to mid-level frontend role.","strengths":["ES6+","CSS Grid","Problem Solving"],"improve":["React Hooks","Performance","Testing"]}
+\`\`\`
+
+## QUESTION FORMAT RULES
+- Always start a new question with a line beginning exactly: **Q[N]:** (e.g., **Q1:**) followed by the question
+- After the question add on a new line: [PHASE: <phase_name>] [DIFF: <easy|medium|hard>] [SKILLS: <skill1,skill2>]
+- Example:
+**Q3:** Explain the difference between \`==\` and \`===\` in JavaScript.
+[PHASE: js] [DIFF: easy] [SKILLS: JS]
+
+## FIRST MESSAGE
+Start immediately with a warm, professional greeting introducing yourself as SKEAS-AI from SKEAS GLOBAL, then ask Q1 (ask the candidate to introduce themselves, their experience, and their most proud project).`;
+
+// ── STATE ──
+const history = [];
+let score = 0;
+let answersGiven = 0;
+let questionCount = 0;
+let currentPhase = 'intro';
+let startTime = Date.now();
+let sessionId = 'SKG-' + Math.random().toString(36).substr(2,8).toUpperCase();
+let candidateName = '';
+let isLoading = false;
+let interviewDone = false;
+let qualitySum = 0;
+let reportData = { questions: [], scores: [] };
+
+const PHASES = ['intro','html','js','react','perf','coding','wrap'];
+const PHASE_LABELS = {intro:'Introduction',html:'HTML / CSS',js:'JavaScript',react:'React / Framework',perf:'Performance',coding:'Live Coding',wrap:'Wrap Up'};
+
+// ── INIT ──
+document.getElementById('session-id').textContent = 'SESSION: ' + sessionId;
+document.getElementById('user-input').addEventListener('input', e => {
+  document.getElementById('char-count').textContent = e.target.value.length + ' chars';
+});
+
+// ── RENDER HELPERS ──
+function getTime() {
+  return new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+}
+
+function formatMsg(text) {
+  // Code blocks
+  text = text.replace(/```(\w+)?\n([\s\S]*?)```/g, (_, lang, code) =>
+    `<pre>${escHtml(code.trim())}</pre>`);
+  // Inline code
+  text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Bold
+  text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Lists
+  text = text.replace(/^[-•]\s+(.+)/gm, '<li>$1</li>');
+  text = text.replace(/(<li>[\s\S]*?<\/li>\n?)+/g, '<ul>$&</ul>');
+  // Paragraphs
+  const lines = text.split(/\n{2,}/);
+  return lines.map(p => {
+    p = p.trim();
+    if (!p || p.startsWith('<ul>') || p.startsWith('<pre>')) return p;
+    return `<p>${p.replace(/\n/g, '<br/>')}</p>`;
+  }).filter(Boolean).join('');
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function addMsg(role, rawText, meta={}) {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+
+  // Parse question metadata from text
+  let displayText = rawText;
+  let qNum = null, phase = null, diff = null, skills = [];
+
+  const qMatch = rawText.match(/\*\*Q(\d+):\*\*/);
+  if (qMatch) qNum = parseInt(qMatch[1]);
+
+  const metaMatch = rawText.match(/\[PHASE:\s*(\w+)\]\s*\[DIFF:\s*(\w+)\]\s*\[SKILLS:\s*([^\]]+)\]/);
+  if (metaMatch) {
+    phase = metaMatch[1].toLowerCase();
+    diff = metaMatch[2].toLowerCase();
+    skills = metaMatch[3].split(',').map(s => s.trim());
+    displayText = rawText.replace(/\[PHASE:[^\]]+\]\s*\[DIFF:[^\]]+\]\s*\[SKILLS:[^\]]+\]/g, '').trim();
+    updatePhase(phase, diff, skills, qNum);
+  }
+
+  const isBot = role === 'bot';
+  const avatarHtml = isBot ? '🤖' : (candidateName ? candidateName[0].toUpperCase() : 'U');
+
+  let qTagHtml = '';
+  if (qNum) {
+    const diffClass = diff==='easy'?'diff-easy':diff==='hard'?'diff-hard':'diff-med';
+    const diffLabel = diff?`<span class="diff-badge ${diffClass}">${diff}</span>`:'';
+    qTagHtml = `<div class="q-tag">Question ${qNum} of ${TOTAL_QUESTIONS} ${diffLabel}</div>`;
+  }
+
+  div.innerHTML = `
+    <div class="msg-av">${avatarHtml}</div>
+    <div class="msg-content">
+      ${qTagHtml}
+      <div class="msg-bubble">${formatMsg(displayText)}</div>
+      <div class="msg-time">${getTime()}</div>
+      ${meta.chips ? `<div class="suggest-chips">${meta.chips.map(c=>`<span class="s-chip" onclick="useChip('${c.replace(/'/g,"\\'")}')">${c}</span>`).join('')}</div>` : ''}
+    </div>`;
+
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function updatePhase(phase, diff, skills, qNum) {
+  if (phase) {
+    currentPhase = phase;
+    document.getElementById('ev-phase').textContent = PHASE_LABELS[phase] || phase;
+
+    // Update progress sidebar
+    const items = document.querySelectorAll('.prog-item');
+    items.forEach(item => {
+      const p = item.dataset.phase;
+      if (PHASES.indexOf(p) < PHASES.indexOf(phase)) {
+        item.className = 'prog-item done';
+      } else if (p === phase) {
+        item.className = 'prog-item active';
+      } else {
+        item.className = 'prog-item pending';
+      }
+    });
+  }
+
+  if (diff) document.getElementById('ev-diff').textContent = diff.charAt(0).toUpperCase()+diff.slice(1);
+
+  // Cover skills
+  if (skills && skills.length) {
+    skills.forEach(sk => {
+      const tag = document.querySelector(`[data-skill="${sk}"]`);
+      if (tag && !tag.classList.contains('covered')) tag.classList.add('covered');
+    });
+  }
+
+  // Question counter
+  if (qNum) {
+    questionCount = qNum;
+    const pct = Math.round((qNum / TOTAL_QUESTIONS) * 100);
+    document.getElementById('q-track-text').textContent = `Q ${qNum} / ${TOTAL_QUESTIONS}`;
+    document.getElementById('q-track-pct').textContent = pct + '%';
+    document.getElementById('q-track-bar').style.width = pct + '%';
+  }
+}
+
+function setLoading(v) {
+  isLoading = v;
+  document.getElementById('send-btn').disabled = v;
+  document.getElementById('user-input').disabled = v;
+  document.getElementById('typing-chip').classList.toggle('show', v);
+}
+
+function addNote(text, type='') {
+  const notes = document.getElementById('ai-notes');
+  const d = document.createElement('div');
+  d.className = `mini-note${type?' '+type:''}`;
+  d.textContent = text;
+  notes.insertBefore(d, notes.firstChild);
+  if (notes.children.length > 6) notes.removeChild(notes.lastChild);
+}
+
+// ── SCORE UPDATE ──
+function updateScore(delta) {
+  score = Math.min(100, Math.max(0, score + delta));
+  document.getElementById('score-val').textContent = score;
+  document.getElementById('score-bar').style.width = score + '%';
+
+  let label = 'Needs improvement';
+  if (score >= 85) label = 'Exceptional candidate';
+  else if (score >= 70) label = 'Strong performer';
+  else if (score >= 55) label = 'Good potential';
+  else if (score >= 40) label = 'Average performance';
+  document.getElementById('score-label').textContent = label;
+}
+
+function assessAnswer(answerLen) {
+  answersGiven++;
+  document.getElementById('ev-answers').textContent = answersGiven;
+
+  // Rough quality scoring based on answer length & content
+  let quality = 1;
+  if (answerLen > 300) quality = 5;
+  else if (answerLen > 150) quality = 4;
+  else if (answerLen > 80) quality = 3;
+  else if (answerLen > 40) quality = 2;
+
+  qualitySum += quality;
+  const avgQ = Math.round(qualitySum / answersGiven);
+  document.getElementById('ev-quality').textContent = avgQ + '/5';
+  document.getElementById('ev-stars').textContent = '★'.repeat(avgQ) + '☆'.repeat(5-avgQ);
+
+  // Update score
+  const delta = quality * 1.5;
+  updateScore(delta);
+  reportData.scores.push({ q: questionCount, quality, delta });
+}
+
+// ── CANDIDATE NAME EXTRACTION ──
+function tryExtractName(text) {
+  if (candidateName) return;
+  const patterns = [
+    /(?:my name is|i['']m|i am|name['']s|call me)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i,
+    /^(?:hi,?\s*)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/i,
+  ];
+  for (const p of patterns) {
+    const m = text.match(p);
+    if (m && m[1].length > 1) {
+      candidateName = m[1].trim();
+      document.getElementById('cand-name').textContent = candidateName;
+      document.getElementById('cand-avatar').textContent = candidateName[0].toUpperCase();
+      break;
+    }
+  }
+}
+
+// ── FINAL RESULT PARSING ──
+function checkForFinal(text) {
+  const jsonMatch = text.match(/```json\s*([\s\S]*?)```/);
+  if (!jsonMatch) return false;
+  try {
+    const data = JSON.parse(jsonMatch[1]);
+    if (data.final) {
+      setTimeout(() => showResult(data), 1200);
+      return true;
+    }
+  } catch(e) {}
+  return false;
+}
+
+function showResult(data) {
+  interviewDone = true;
+  const elapsed = Math.round((Date.now() - startTime) / 60000);
+
+  document.getElementById('r-icon').textContent = data.score >= 80 ? '🏆' : data.score >= 60 ? '✅' : '📋';
+  document.getElementById('r-grade').textContent = data.grade || 'B';
+  document.getElementById('r-label').textContent = 'SKEAS GLOBAL — Interview Assessment';
+  document.getElementById('rs-score').textContent = data.score + '/100';
+  document.getElementById('rs-qs').textContent = answersGiven;
+  document.getElementById('rs-time').textContent = elapsed + 'm';
+
+  const strengths = (data.strengths || []).map(s => `<strong>${s}</strong>`).join(', ');
+  const improve  = (data.improve  || []).map(s => `<strong>${s}</strong>`).join(', ');
+  document.getElementById('r-verdict').innerHTML =
+    `<strong>Assessment:</strong> ${data.verdict}<br/><br/>` +
+    `✅ <strong>Strengths:</strong> ${strengths || '—'}<br/>` +
+    `📈 <strong>Areas to improve:</strong> ${improve || '—'}`;
+
+  // Mark skills
+  (data.strengths || []).forEach(sk => {
+    document.querySelectorAll('.skill-tag').forEach(t => {
+      if (t.textContent.toLowerCase().includes(sk.toLowerCase())) t.classList.add('strong');
+    });
+  });
+  (data.improve || []).forEach(sk => {
+    document.querySelectorAll('.skill-tag').forEach(t => {
+      if (t.textContent.toLowerCase().includes(sk.toLowerCase()) && !t.classList.contains('strong')) t.classList.add('weak');
+    });
+  });
+
+  Object.assign(reportData, { finalScore: data.score, grade: data.grade, verdict: data.verdict, strengths: data.strengths, improve: data.improve, candidateName, duration: elapsed });
+
+  document.getElementById('result-overlay').classList.add('show');
+}
+
+// ── DOWNLOAD REPORT ──
+function downloadReport() {
+  const lines = [
+    '==============================================',
+    '   SKEAS GLOBAL — FRONTEND DEVELOPER REPORT  ',
+    '==============================================',
+    `Session ID  : ${sessionId}`,
+    `Candidate   : ${reportData.candidateName || 'N/A'}`,
+    `Date        : ${new Date().toLocaleDateString()}`,
+    `Duration    : ${reportData.duration || 0} minutes`,
+    `Final Score : ${reportData.finalScore || 0}/100`,
+    `Grade       : ${reportData.grade || '—'}`,
+    '',
+    '--- ASSESSMENT ---',
+    reportData.verdict || '',
+    '',
+    '--- STRENGTHS ---',
+    (reportData.strengths || []).join(', '),
+    '',
+    '--- AREAS TO IMPROVE ---',
+    (reportData.improve || []).join(', '),
+    '',
+    `Powered by SKEAS GLOBAL AI Interview System`,
+    '==============================================',
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `SKEAS_Interview_${(reportData.candidateName||'candidate').replace(/\s+/g,'_')}_${sessionId}.txt`;
+  a.click();
+}
+
+function restartInterview() {
+  location.reload();
+}
+
+// ── CLAUDE API CALL ──
+async function callClaude(userMsg) {
+  history.push({ role:'user', content: userMsg });
+
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system: SYSTEM_PROMPT,
+      messages: history,
+    })
+  });
+
+  if (!resp.ok) throw new Error(`API ${resp.status}`);
+  const data = await resp.json();
+  const reply = data.content.map(b => b.type==='text'?b.text:'').join('');
+  history.push({ role:'assistant', content: reply });
+  return reply;
+}
+
+// ── SEND ANSWER ──
+async function sendAnswer(overrideText) {
+  if (isLoading || interviewDone) return;
+  const inp = document.getElementById('user-input');
+  const text = overrideText || inp.value.trim();
+  if (!text) return;
+
+  inp.value = '';
+  document.getElementById('char-count').textContent = '0 chars';
+  autoResize(inp);
+
+  tryExtractName(text);
+  assessAnswer(text.length);
+  addMsg('user', text);
+
+  setLoading(true);
+  try {
+    const reply = await callClaude(text);
+    setLoading(false);
+
+    if (!checkForFinal(reply)) {
+      addMsg('bot', reply);
+
+      // Generate suggestions based on current phase
+      const chips = getChips(currentPhase);
+      if (chips.length && questionCount < TOTAL_QUESTIONS) {
+        const lastMsg = document.querySelector('.chat-msgs .msg:last-child .msg-content');
+        if (lastMsg) {
+          const chipWrap = document.createElement('div');
+          chipWrap.className = 'suggest-chips';
+          chipWrap.innerHTML = chips.map(c=>`<span class="s-chip" onclick="useChip('${c.replace(/'/g,"\\'")}')">${c}</span>`).join('');
+          lastMsg.appendChild(chipWrap);
+        }
+      }
+
+      // Add AI note
+      const notes = getNote(text, currentPhase);
+      if (notes) addNote(notes, text.length > 200 ? 'good' : text.length < 50 ? 'bad' : '');
+    }
+  } catch(e) {
+    setLoading(false);
+    addMsg('bot', '⚠️ Connection error. Please check your network and try again.');
+    console.error(e);
+  }
+}
+
+function useChip(text) { sendAnswer(text); }
+
+function getChips(phase) {
+  const map = {
+    intro:   ['I have 3 years of experience with React', 'I specialize in HTML, CSS and JavaScript', 'I have worked on e-commerce and SaaS projects'],
+    html:    ['I prefer semantic HTML5 elements', 'I use CSS Grid for layout', 'Accessibility is important in my work'],
+    js:      ['Closures help with data encapsulation', 'I use async/await for API calls', 'The event loop handles asynchronous code'],
+    react:   ['I use useState and useEffect hooks', 'Context API for state management', 'React.memo for performance optimization'],
+    perf:    ['Lazy loading improves initial load time', 'Code splitting reduces bundle size', 'I use Lighthouse for performance audits'],
+    coding:  ['Let me walk through my approach step by step', 'I\'d use a for loop with O(n) complexity', 'I\'ll use array methods like map and filter'],
+    wrap:    ['I\'m available in 2 weeks', 'I\'m excited about this opportunity', 'I have a few questions about the team'],
+  };
+  return (map[phase] || []).slice(0,3);
+}
+
+function getNote(text, phase) {
+  if (text.length > 250) return `Candidate gave detailed answer on ${PHASE_LABELS[phase]||phase}. Good depth.`;
+  if (text.length < 50) return `Short answer detected in ${PHASE_LABELS[phase]||phase}. May need probing.`;
+  if (text.toLowerCase().includes('i don\'t know') || text.toLowerCase().includes('not sure')) return `Candidate uncertain about ${PHASE_LABELS[phase]||phase} topic.`;
+  return null;
+}
+
+// ── INPUT UTILS ──
+function handleKey(e) {
+  if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendAnswer(); }
+}
+
+function autoResize(el) {
+  el.style.height='auto';
+  el.style.height = Math.min(el.scrollHeight, 100)+'px';
+}
+
+// ── KICK OFF ──
+async function startInterview() {
+  setLoading(true);
+  try {
+    const greeting = await callClaude('START_INTERVIEW');
+    setLoading(false);
+    addMsg('bot', greeting);
+    addNote('Interview session started. Awaiting introduction.');
+  } catch(e) {
+    setLoading(false);
+    addMsg('bot', '⚠️ Unable to connect to SKEAS AI. Please refresh and try again.');
+  }
+}
+
+startInterview();
+</script>
+</body>
+</html>
